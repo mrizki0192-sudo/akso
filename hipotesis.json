@@ -1,0 +1,41 @@
+{
+  "waktu": "2026-12-05T20:33:50",
+  "sidik": "9d4dd9cea96b",
+  "hipotesis": {
+    "W1-V2": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.8,
+      "alasan": "W1 bersifat I/O-bound (menunggu respons HTTP dan jeda server). Saat thread menunggu I/O, Python melepas GIL sehingga 4 thread dapat berjalan konkuren dan mempercepat unduhan mendekati 4x."
+    },
+    "W1-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.2,
+      "alasan": "Multiprocessing menjalankan 4 proses terpisah secara paralel sehingga waktu tunggu I/O saling tumpang tindih, namun speedup sedikit lebih rendah dari threading karena overhead pembuatan proses dan IPC."
+    },
+    "W1-V4": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.9,
+      "alasan": "Asyncio memakai event loop single-thread dengan I/O non-blocking (aiohttp) sehingga overhead memori dan context switch OS jauh lebih kecil dibanding thread atau process, menghasilkan speedup mendekati 4x."
+    },
+    "W2-V2": {
+      "prediksi": "sama",
+      "speedup_4_worker": 0.95,
+      "alasan": "W2 bersifat CPU-bound dengan loop Python murni. Karena adanya Global Interpreter Lock (GIL), hanya satu thread yang mengeksekusi bytecode Python pada satu waktu sehingga tidak ada paralelisme dan malah ada sedikit overhead perebutan GIL."
+    },
+    "W2-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 1.8,
+      "alasan": "Multiprocessing membuat proses terpisah yang masing-masing punya interpreter dan GIL sendiri, sehingga komputasi CPU-bound dapat dieksekusi paralel di beberapa core CPU (dibatasi jumlah core fisik/logis dan overhead IPC)."
+    },
+    "W2-V4a": {
+      "prediksi": "sama",
+      "speedup_4_worker": 1.0,
+      "alasan": "Coroutine asyncio berjalan pada satu thread dan satu event loop. Karena fungsi olah_gambar bersifat sinkron dan CPU-bound tanpa operasi await non-blocking, tugas tetap dieksekusi berurutan seperti V1."
+    },
+    "W2-V4b": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 1.7,
+      "alasan": "Dengan memindahkan fungsi CPU-bound ke ProcessPoolExecutor lewat loop.run_in_executor, eksekusi terbebas dari GIL dan berjalan paralel di banyak proses, dengan sedikit overhead tambahan dari event loop."
+    }
+  }
+}

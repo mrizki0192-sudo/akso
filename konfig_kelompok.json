@@ -1,0 +1,51 @@
+{
+  "kelompok": 5,
+  "anggota": [
+    [
+      "Muhammad Rizky",
+      "071"
+    ],
+    [
+      "Naylatus Sa'adah",
+      "152"
+    ],
+    [
+      "Elizabeth Florencia Silitonga",
+      "087"
+    ]
+  ],
+  "konfig": {
+    "seed": 5000,
+    "n_file": 200,
+    "delay_ms": [
+      20,
+      21
+    ],
+    "ukuran_kb": [
+      10,
+      10
+    ],
+    "n_gambar": 200,
+    "sisi_gambar": 64,
+    "ambang": 0,
+    "worker": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "ulangan": 5,
+    "metode_start": "fork",
+    "mode_uji_cepat": false
+  },
+  "konfig_id": "eb00c7bc",
+  "spek": {
+    "python": "3.14.4",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "cpu_logis": 16,
+    "cpu_fisik": 8,
+    "ram_gb": 12.4,
+    "gil_aktif": true
+  }
+}
